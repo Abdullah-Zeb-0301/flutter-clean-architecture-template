@@ -7,50 +7,37 @@ import 'package:muebly/core/di/injector.dart';
 /// API Environments & Configurations
 enum ApiEnvironment {
   production(
-    baseUrl: 'https://rentmebeach-backend-dev.onrender.com/',
+    baseUrl: 'https://your-api-url.com/',
     apiVersion: 'api',
-    mapboxAPIKey:
-        '
-    stripePublishableKey:
-        '
+    mapboxAPIKey: 'YOUR_MAPBOX_API_KEY',
+    stripePublishableKey: 'YOUR_STRIPE_PUBLISHABLE_KEY',
     appsflyerDevKey: 'YOUR_APPSFLYER_DEV_KEY',
     appsflyerAppIdIOS: 'YOUR_IOS_APP_ID',
-    appsflyerOneLinkTemplate: 'rentmebeach.onelink.me/XXXX',
-    googleClientIdAndroid:
-        '633502575537-fubke7jjfk23432iamf27ai1819a9jbl.apps.googleusercontent.com',
-    googleClientIdIOS:
-        '633502575537-qr6ral32tptadb51fl0ndmkb3lnuejl7.apps.googleusercontent.com',
+    appsflyerOneLinkTemplate: 'your-onelink.onelink.me/XXXX',
+    googleClientIdAndroid: 'YOUR_GOOGLE_CLIENT_ID_ANDROID',
+    googleClientIdIOS: 'YOUR_GOOGLE_CLIENT_ID_IOS',
   ),
   staging(
-    baseUrl: 'https://rentmebeach-backend-dev.onrender.com/',
+    baseUrl: 'https://your-staging-api-url.com/',
     apiVersion: 'api',
-    mapboxAPIKey:
-        '
-    stripePublishableKey:
-        '
+    mapboxAPIKey: 'YOUR_MAPBOX_API_KEY',
+    stripePublishableKey: 'YOUR_STRIPE_PUBLISHABLE_KEY',
     appsflyerDevKey: 'YOUR_APPSFLYER_DEV_KEY',
     appsflyerAppIdIOS: 'YOUR_IOS_APP_ID',
-    appsflyerOneLinkTemplate: 'rentmebeach.onelink.me/XXXX',
-    googleClientIdAndroid:
-        '633502575537-cjptoj8v2pphcu0lf7lonnn8fiqr5k9h.apps.googleusercontent.com',
-    googleClientIdIOS:
-        '633502575537-46pdt2ktcf8fochf440n3m0prr1f49ne.apps.googleusercontent.com',
+    appsflyerOneLinkTemplate: 'your-onelink.onelink.me/XXXX',
+    googleClientIdAndroid: 'YOUR_GOOGLE_CLIENT_ID_ANDROID',
+    googleClientIdIOS: 'YOUR_GOOGLE_CLIENT_ID_IOS',
   ),
   development(
-    baseUrl:
-        'http://13.60.27.130/', // Default fallback, will be overridden by Remote Config
+    baseUrl: 'http://localhost:8000/',
     apiVersion: 'api',
-    mapboxAPIKey:
-        '
-    stripePublishableKey:
-        '
-    appsflyerDevKey: 'vuSAbiNtYQZox2izSHfhb7',
-    appsflyerAppIdIOS: '6749702367',
-    appsflyerOneLinkTemplate: 'rentmebeach.onelink.me/8aXk',
-    googleClientIdAndroid:
-        '633502575537-cjptoj8v2pphcu0lf7lonnn8fiqr5k9h.apps.googleusercontent.com',
-    googleClientIdIOS:
-        '633502575537-46pdt2ktcf8fochf440n3m0prr1f49ne.apps.googleusercontent.com',
+    mapboxAPIKey: 'YOUR_MAPBOX_API_KEY',
+    stripePublishableKey: 'YOUR_STRIPE_PUBLISHABLE_KEY',
+    appsflyerDevKey: 'YOUR_APPSFLYER_DEV_KEY',
+    appsflyerAppIdIOS: 'YOUR_IOS_APP_ID',
+    appsflyerOneLinkTemplate: 'your-onelink.onelink.me/XXXX',
+    googleClientIdAndroid: 'YOUR_GOOGLE_CLIENT_ID_ANDROID',
+    googleClientIdIOS: 'YOUR_GOOGLE_CLIENT_ID_IOS',
   );
 
   const ApiEnvironment({
