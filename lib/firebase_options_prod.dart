@@ -50,19 +50,19 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCMwwXF8SyDOH5gwxBWy_bucHLoNR1jOCQ',
-    appId: '1:633502575537:android:34091fa5436a2ede0a6b90',
-    messagingSenderId: '633502575537',
-    projectId: 'rentmebeach-f1581',
-    storageBucket: 'rentmebeach-f1581.firebasestorage.app',
+    apiKey: 'YOUR_ANDROID_API_KEY',
+    appId: 'YOUR_ANDROID_APP_ID',
+    messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
+    projectId: 'YOUR_FIREBASE_PROJECT_ID',
+    storageBucket: 'YOUR_STORAGE_BUCKET',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyBXrUJborM6kA9ecicjs66gFZIBZROr9VU',
-    appId: '1:633502575537:ios:994427497ebe39200a6b90',
-    messagingSenderId: '633502575537',
-    projectId: 'rentmebeach-f1581',
-    storageBucket: 'rentmebeach-f1581.firebasestorage.app',
-    iosBundleId: 'com.rentmebeach.app',
+    apiKey: 'YOUR_IOS_API_KEY',
+    appId: 'YOUR_IOS_APP_ID',
+    messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
+    projectId: 'YOUR_FIREBASE_PROJECT_ID',
+    storageBucket: 'YOUR_STORAGE_BUCKET',
+    iosBundleId: 'com.example.app',
   );
 }

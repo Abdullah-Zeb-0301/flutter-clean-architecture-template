@@ -1,43 +1,40 @@
-# Muebly - Flutter Clean Architecture Template
+# Flutter Clean Architecture Template
 
-A production-ready Flutter project template featuring **Clean Architecture**, **BLoC/Cubit** state management, **Equatable** for value equality, and the **Mason brick** for feature scaffolding.
+A production-ready Flutter template with **Clean Architecture**, **BLoC/Cubit** state management, **Equatable** for value equality, and **Mason** for rapid feature scaffolding.
+
+Perfect starting point for scalable Flutter applications.
+
+---
+
+## ✨ Features
+
+- ✓ Clean Architecture (Domain, Data, Presentation)
+- ✓ BLoC/Cubit State Management
+- ✓ Dependency Injection (GetIt)
+- ✓ Type-safe Routing (GoRouter)
+- ✓ Localization (intl)
+- ✓ Multi-flavor Support (dev/staging/prod)
+- ✓ Mason Brick for Feature Generation
+- ✓ Local Storage (Hive)
+- ✓ HTTP Client (Dio)
 
 ---
 
 ## Quick Start
 
-### 1. Clone the Template
+### 1. Clone & Setup
 
 ```bash
-git clone https://github.com/syedarhams/muebly.git my_project_name
-cd my_project_name
+git clone https://github.com/Abdullah-Zeb-0301/flutter-clean-architecture-template.git my_app
+cd my_app
+./rename_project.sh my_app
 ```
 
-### 2. Rename Project
-
-Run the rename script to replace all `muebly` references with your project name:
-
-```bash
-./rename_project.sh my_project_name
-```
-
-This updates:
-- Project directory
-- `pubspec.yaml`
-- iOS and Android native projects
-- All Dart imports
-- Test files
-
-### 3. Install Dependencies
+### 2. Install & Run
 
 ```bash
 flutter pub get
-```
-
-### 4. Run the App
-
-```bash
-flutter run
+flutter run --flavor development
 ```
 
 ---
@@ -46,48 +43,39 @@ flutter run
 
 ```
 lib/
-├── bootstrap.dart              # App initialization
-├── exports.dart                # Centralized imports
-├── main.dart                   # App entry point
-├── core/                       # Shared services and utilities
-│   ├── api_service/           # HTTP client (Dio)
-│   ├── app_preferences/       # Local storage (Hive)
-│   ├── di/                    # Dependency injection (GetIt)
-│   ├── enums/
-│   ├── locale/                # Localization (Cubit)
-│   ├── models/                # API response models
-│   └── notifications/         # Firebase & local notifications
-├── features/                   # Feature modules by user type
-│   ├── customer/
-│   │   └── customer_onboarding/
-│   │       ├── data/
-│   │       │   └── repositories/
-│   │       ├── domain/
-│   │       │   └── repositories/
-│   │       └── presentation/
-│   │           ├── cubit/
-│   │           ├── views/
-│   │           └── widgets/
-│   └── business/              # Future business user features
-├── go_router/                 # Routing configuration
-└── constants/                 # App-wide constants (colors, text styles)
+├── bootstrap.dart           # App initialization & DI setup
+├── exports.dart             # Centralized imports
+├── main.dart                # Entry point
+├── core/                    # Shared services
+│   ├── api_service/        # Dio HTTP client
+│   ├── app_preferences/    # Hive local storage
+│   ├── di/                 # GetIt dependency injection
+│   ├── models/             # API response models
+│   ├── locale/             # Localization cubit
+│   └── notifications/      # Firebase & local notifications
+├── features/                # Feature modules
+│   ├── customer/           # Customer user type
+│   └── business/           # Business user type
+├── go_router/              # GoRouter configuration
+├── constants/              # Colors, text styles, assets
+├── config/                 # API environments, flavors
+└── utils/                  # Utilities & extensions
 ```
 
 ---
 
-## Feature Generation with Mason
+## Creating Features
 
-Generate a new feature with the included Mason brick:
-
-### Setup (one-time)
+Use the included Mason brick to scaffold features:
 
 ```bash
+# One-time setup
 dart pub global activate mason_cli
-export PATH="$PATH":"$HOME/.pub-cache/bin"  # Add to ~/.zshrc or ~/.bashrc
+export PATH="$PATH":"$HOME/.pub-cache/bin"
 mason init
 ```
 
-Then add to `mason.yaml`:
+Add to `mason.yaml`:
 ```yaml
 bricks:
   feature:
@@ -95,24 +83,13 @@ bricks:
       url: https://github.com/syedarhams/clean-arch-brick.git
 ```
 
-Install:
+Generate a feature:
 ```bash
 mason get
-```
-
-### Generate a Feature
-
-**Interactive mode:**
-```bash
-mason make feature --output-dir lib/features/customer
-```
-
-**Inline mode:**
-```bash
 mason make feature --feature_name user_profile --output-dir lib/features/customer
 ```
 
-This generates:
+This creates:
 ```
 user_profile/
 ├── data/repositories/
@@ -129,119 +106,87 @@ user_profile/
 
 ---
 
-## Architecture Layers
+## Architecture
 
-### Domain Layer (`domain/`)
-- **Repositories (abstract)**: Define contracts for data operations
-- **Entities**: Business logic data models
-- **Use Cases**: Business logic orchestration (optional)
+### Three-Layer Clean Architecture
 
-### Data Layer (`data/`)
-- **Repositories (impl)**: Implement domain repositories
-- **Data Sources**: API calls, local database queries
-- **Models**: Maps API responses to entities
+**Domain Layer** (Business Logic)
+- Abstract repositories
+- Entities
+- Use cases (optional)
 
-### Presentation Layer (`presentation/`)
-- **Cubit**: State management logic
-- **State**: Equatable state classes
-- **Views**: Full-screen widgets
-- **Widgets**: Reusable UI components
+**Data Layer** (Implementation)
+- Repository implementations
+- API data sources
+- Local storage
 
----
+**Presentation Layer** (UI)
+- Cubit for state management
+- Equatable state classes
+- Widgets & screens
 
-## Key Technologies
+### Example Flow
 
-| Package | Version | Purpose |
-|---------|---------|---------|
-| `flutter_bloc` | ^9.1.1 | BLoC/Cubit state management |
-| `equatable` | ^2.0.7 | Value equality without `==` override |
-| `get_it` | ^8.0.3 | Service locator / Dependency injection |
-| `dio` | ^5.8.0 | HTTP client |
-| `hive_flutter` | ^1.1.0 | Local key-value storage |
-| `go_router` | ^16.0.0 | Navigation and routing |
-| `firebase_core` | ^3.15.0 | Firebase initialization |
-| `intl` | ^0.20.2 | Localization (i18n) |
-
----
-
-## Dependency Injection
-
-Services are registered in `/lib/core/di/injector.dart`:
-
-```dart
-import 'package:get_it/get_it.dart';
-
-final injector = GetIt.instance;
-
-Future<void> setupServiceLocator() async {
-  // Register API service
-  injector.registerSingleton<ApiService>(ApiService());
-
-  // Register repositories
-  injector.registerSingleton<UserRepository>(
-    UserRepositoryImpl(apiService: injector()),
-  );
-}
 ```
-
-**Usage in Cubits:**
-```dart
-class UserProfileCubit extends Cubit<UserProfileState> {
-  UserProfileCubit({required this.repository})
-    : super(const UserProfileState());
-
-  final UserRepository repository;
-}
+Widget
+  ↓
+BlocBuilder<MyCubit, MyState>
+  ↓
+MyCubit.someMethod()
+  ↓
+repository.getData()
+  ↓
+API call or local storage
+  ↓
+emit(state.copyWith(...))
+  ↓
+Widget rebuilds
 ```
 
 ---
 
-## State Management Pattern
+## State Management
 
-### Cubit (Simple State)
+Use Cubit with Equatable:
 
 ```dart
 // state.dart
-class UserProfileState extends Equatable {
-  const UserProfileState({
-    this.isLoading = false,
+class UserState extends Equatable {
+  const UserState({
     this.user,
+    this.isLoading = false,
     this.error,
   });
 
-  final bool isLoading;
   final User? user;
+  final bool isLoading;
   final String? error;
 
-  UserProfileState copyWith({
-    bool? isLoading,
-    User? user,
-    String? error,
-  }) {
-    return UserProfileState(
-      isLoading: isLoading ?? this.isLoading,
+  UserState copyWith({User? user, bool? isLoading, String? error}) {
+    return UserState(
       user: user ?? this.user,
+      isLoading: isLoading ?? this.isLoading,
       error: error ?? this.error,
     );
   }
 
   @override
-  List<Object?> get props => [isLoading, user, error];
+  List<Object?> get props => [user, isLoading, error];
 }
 ```
 
 ```dart
 // cubit.dart
-class UserProfileCubit extends Cubit<UserProfileState> {
-  UserProfileCubit({required this.repository})
-    : super(const UserProfileState());
+class UserCubit extends Cubit<UserState> {
+  UserCubit({required this.repository})
+    : super(const UserState());
 
   final UserRepository repository;
 
-  Future<void> fetchUserProfile(String userId) async {
+  Future<void> fetchUser(String id) async {
     emit(state.copyWith(isLoading: true));
     try {
-      final user = await repository.getUser(userId);
+      final user = await repository.getUser(id);
       emit(state.copyWith(user: user, isLoading: false));
     } catch (e) {
       emit(state.copyWith(error: e.toString(), isLoading: false));
@@ -250,30 +195,16 @@ class UserProfileCubit extends Cubit<UserProfileState> {
 }
 ```
 
-### Usage in Widget
-
 ```dart
-class UserProfileScreen extends StatelessWidget {
-  const UserProfileScreen({Key? key}) : super(key: key);
-
+// screen.dart
+class UserScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<UserProfileCubit, UserProfileState>(
+    return BlocBuilder<UserCubit, UserState>(
       builder: (context, state) {
-        if (state.isLoading) {
-          return const Center(child: CircularProgressIndicator());
-        }
-
-        if (state.error != null) {
-          return Center(child: Text('Error: ${state.error}'));
-        }
-
-        return Column(
-          children: [
-            Text(state.user?.name ?? 'User'),
-            Text(state.user?.email ?? ''),
-          ],
-        );
+        if (state.isLoading) return CircularProgressIndicator();
+        if (state.error != null) return Text('Error: ${state.error}');
+        return Text(state.user?.name ?? '');
       },
     );
   }
@@ -282,140 +213,152 @@ class UserProfileScreen extends StatelessWidget {
 
 ---
 
+## Flavors
+
+Three build flavors supported:
+
+```bash
+# Development
+flutter run --flavor development --target lib/main_development.dart
+
+# Staging
+flutter run --flavor staging --target lib/main_staging.dart
+
+# Production
+flutter run --flavor production --target lib/main_production.dart
+```
+
+Update API URLs in `lib/config/api_environment.dart`.
+
+---
+
 ## Localization
 
-Strings are managed with the `intl` package. Update `lib/l10n/app_en.arb`:
+Add strings to `lib/l10n/arb/app_en.arb`:
 
 ```json
 {
-  "appTitle": "Muebly",
-  "welcomeMessage": "Welcome to {name}!",
-  "@welcomeMessage": {
-    "description": "Welcome message with placeholder",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  }
+  "@@locale": "en",
+  "appTitle": "My App",
+  "helloWorld": "Hello World"
 }
 ```
 
-Generate translations:
+Generate:
 ```bash
-flutter pub run intl_utils:generate
+flutter gen-l10n
 ```
 
-Usage in code:
+Use in code:
 ```dart
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
-Text(AppLocalizations.of(context)!.appTitle)
+Text(context.l10n.appTitle)
 ```
 
 ---
 
-## Firebase Setup
+## Dependency Injection
 
-### Android
+Services are registered in `lib/core/di/injector.dart`:
 
-Update `android/app/build.gradle`:
-```gradle
-dependencies {
-  implementation platform('com.google.firebase:firebase-bom:32.3.1')
-  implementation 'com.google.firebase:firebase-core'
-  implementation 'com.google.firebase:firebase-messaging'
+```dart
+final injector = GetIt.instance;
+
+Future<void> setupServiceLocator() async {
+  injector.registerSingleton<ApiService>(ApiService());
+  injector.registerSingleton<UserRepository>(
+    UserRepositoryImpl(apiService: injector()),
+  );
 }
 ```
 
-### iOS
-
-Update `ios/Podfile`:
-```ruby
-pod 'Firebase/Core'
-pod 'Firebase/Messaging'
+Inject in Cubits:
+```dart
+class UserCubit extends Cubit<UserState> {
+  UserCubit({required UserRepository repository})
+    : super(const UserState());
+}
 ```
 
-Initialize in `bootstrap.dart`:
+---
+
+## Routing
+
+GoRouter is configured in `lib/go_router/router.dart`. Define routes there and use:
+
 ```dart
-await Firebase.initializeApp(
-  options: DefaultFirebaseOptions.currentPlatform,
-);
+context.push('/user/123');
+context.go('/home');
 ```
 
 ---
 
 ## Testing
 
-Run unit and widget tests:
-
 ```bash
 flutter test
 ```
 
----
-
-## Building for Release
-
-### Android
-
+Coverage report:
 ```bash
-flutter build apk --release
-# or for App Bundle
-flutter build appbundle --release
-```
-
-### iOS
-
-```bash
-flutter build ios --release
+very_good test --coverage
+genhtml coverage/lcov.info -o coverage/
+open coverage/index.html
 ```
 
 ---
 
-## Troubleshooting
+## Configuration
 
-### Mason brick not found
-```bash
-export PATH="$PATH":"$HOME/.pub-cache/bin"
-mason get
-```
+Update API endpoints in `lib/config/api_environment.dart`:
 
-### Package name not updated everywhere
-Run the rename script again:
-```bash
-./rename_project.sh my_new_name
-```
-
-### Build cache issues
-```bash
-flutter clean
-flutter pub get
-flutter run
+```dart
+enum ApiEnvironment {
+  production(
+    baseUrl: 'https://api.example.com/',
+    mapboxAPIKey: 'YOUR_KEY',
+    stripePublishableKey: 'YOUR_KEY',
+  ),
+  // ...
+}
 ```
 
 ---
 
-## Contributing
+## Key Dependencies
 
-When adding new features:
-1. Use the Mason brick to generate the feature structure
-2. Implement domain layer first (repositories, entities)
-3. Implement data layer (repository impl, data sources)
-4. Implement presentation layer (cubit, state, UI)
-5. Add tests
+| Package | Version | Purpose |
+|---------|---------|---------|
+| flutter_bloc | ^9.1.1 | State management |
+| equatable | ^2.0.7 | Value equality |
+| get_it | ^8.0.3 | Service locator |
+| dio | ^5.8.0 | HTTP client |
+| hive_flutter | ^1.1.0 | Local storage |
+| go_router | ^16.0.0 | Navigation |
+| intl | ^0.20.2 | Localization |
 
 ---
 
-## License
+## Tips
 
-This template is open source and available under the MIT License.
+- Keep Cubits focused on one feature
+- Use Repository pattern for data access
+- Immutable state with `copyWith()`
+- Test state changes with `blocTest`
+- Use `BlocListener` for side effects
+- Keep UI logic in Widgets, business logic in Cubits
 
 ---
 
 ## Resources
 
-- [Flutter Documentation](https://flutter.dev/docs)
-- [BLoC Library](https://bloclibrary.dev/)
-- [Clean Architecture Guide](https://resocoder.com/flutter-clean-architecture)
-- [Mason Documentation](https://docs.brickhub.dev/)
+- [Flutter Documentation](https://flutter.dev)
+- [BLoC Library](https://bloclibrary.dev)
+- [Clean Architecture](https://resocoder.com/flutter-clean-architecture)
+- [Mason Documentation](https://docs.brickhub.dev)
+- [GoRouter](https://pub.dev/packages/go_router)
+
+---
+
+## License
+
+MIT License - see LICENSE file
